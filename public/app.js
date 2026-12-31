@@ -5,7 +5,7 @@ const racine=e=>e.closest('.page')||document;
 
 /* ---- Animations ---- */
 const mots=el=>{if(el.dataset.fait)return;el.dataset.fait=1;let i=0;const f=n=>{for(const c of[...n.childNodes])if(c.nodeType===3){const fr=document.createDocumentFragment();for(const t of c.data.split(/([ \n]+)/)){if(!t.trim()){fr.append(t?' ':'');continue}const s=document.createElement('span');s.className='mot';s.style.setProperty('--i',i++);s.textContent=t;fr.append(s)}c.replaceWith(fr)}else if(c.nodeType===1&&c.tagName!=='BR')f(c)};f(el)};
-const odo=el=>{const t=el.textContent.trim();el.setAttribute('role','text');el.setAttribute('aria-label',t);el.innerHTML='<span class="odo" aria-hidden="true">'+[...t].map((c,i)=>/\d/.test(c)?`<i style="--i:${i}" data-c="${10+ +c}">${Array.from({length:20},(_,k)=>`<b>${k%10}</b>`).join('')}</i>`:`<i>${c===' '||c===' '?'&nbsp;':c}</i>`).join('')+'</span>'};
+const odo=el=>{const t=el.textContent.trim();el.setAttribute('role','text');el.setAttribute('aria-label',t);el.innerHTML='<span class="odo" aria-hidden="true">'+[...t].map((c,i)=>/\d/.test(c)?`<i style="--i:${i}" data-c="${10+ +c}">${Array.from({length:20},(_,k)=>`<b${k===10+ +c?' class="vr"':''}>${k%10}</b>`).join('')}</i>`:`<i>${c===' '||c===' '?'&nbsp;':c}</i>`).join('')+'</span>'};
 if(!calme){R.classList.add('anim');
  $$('h1,h2:not(.libre),.gr1').forEach(mots);$$('[data-odo]').forEach(odo);
  $$('.g3,.g2,.etapes ol,.preuves,.dates,.quatre,.fiches,.trio,.etal,.tuiles,.plans').forEach(g=>[...g.children].forEach((c,i)=>{c.dataset.m='';c.style.setProperty('--d',i%4)}));
@@ -140,3 +140,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.l
 
 /* ---- Hero : secours sans animation-timeline ---- */
 if(!CSS.supports('animation-timeline: scroll()')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=document.querySelector('.accueil .ouv')||document.querySelector('.ouv');if(o){const i=o.querySelector('.vue img'),d=o.querySelector('.dit');let c=0,id=0;const f=()=>{const h=o.offsetHeight,v=Math.min(1,scrollY/h);c+=(v-c)*.18;if(Math.abs(v-c)<.0005)c=v;i.style.transform=`translate3d(0,${c*38}%,0) scale(${1+c*.06})`;const k=Math.min(1,c/.46);d.style.opacity=1-k;d.style.transform=`translate3d(0,${-k*24}px,0)`;id=c===v?0:requestAnimationFrame(f)};addEventListener('scroll',()=>{if(!id)id=requestAnimationFrame(f)},{passive:true});f()}}
+
+/* ---- Accueil : fiches projets sur une ligne (flèches, doigt, souris) ---- */
+document.querySelectorAll('[data-rail8]').forEach(s=>{const r=s.querySelector('.rail8'),b=[...s.querySelectorAll('[data-av]')],doux=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';const pas=()=>r.children[1].offsetLeft-r.children[0].offsetLeft;
+const etat=()=>{b[0].disabled=r.scrollLeft<8;b[1].disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-8};
+b.forEach(x=>x.onclick=()=>{const n=Math.max(1,Math.floor(r.clientWidth/pas())-1);r.scrollBy({left:x.dataset.av*pas()*n,behavior:doux})});
+r.addEventListener('scroll',etat,{passive:true});addEventListener('resize',etat);etat();
+let d=null;r.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)d={x:e.clientX,s:r.scrollLeft,m:0}});
+addEventListener('pointermove',e=>{if(!d)return;const k=e.clientX-d.x;if(!d.m&&Math.abs(k)>6){d.m=1;r.classList.add('tire')}if(d.m){r.scrollLeft=d.s-k;d.v=e.movementX}});
+const fin=()=>{if(!d)return;const m=d.m,v=d.v||0;d=null;if(!m)return;const p=pas(),c=Math.round((r.scrollLeft-v*8)/p)*p;r.scrollTo({left:c,behavior:doux});setTimeout(()=>r.classList.remove('tire'),doux==='auto'?0:420)};
+addEventListener('pointerup',fin);addEventListener('pointercancel',fin);r.addEventListener('dragstart',e=>e.preventDefault())});
