@@ -15,7 +15,7 @@ const Q=[
  ['budget','Quel est votre budget ?',[['Moins de 300 000 DH'],['300 000 à 700 000 DH'],['700 000 à 1,5 million'],['Plus de 1,5 million'],['Je ne sais pas encore']],'autour de 900 000 DH']];
 const NOM={appartement:'un appartement',villa:'une villa',terrain:'un terrain',commerce:'un commerce'};
 const PROFIL={usage:['Objectif','maison'],type:['Bien','immeuble'],ville:['Ville','li'],budget:['Budget','piece']};
-const PORT={appartement:'r-appartement',villa:'r-villa',terrain:'r-terrain',commerce:'r-commerce',Casablanca:'v-dar',Marrakech:'v-mar'};
+const PORT={appartement:'r-appartement',villa:'r-villa',terrain:'r-terrain',commerce:'r-commerce',Casablanca:'ville-dar',Marrakech:'ville-mar'};
 const ENVOI='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M5.800 11.500L12 5.200l6.200 6.300"/></svg></i>',CRAY=tr('M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z'),AV=tr('M14.500 6l-6 6 6 6'),AP=tr('M9.500 6l6 6-6 6'),RE=tr('M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500'),TEL=tr('M7 4h3l1.500 4-2 1.500a11 11 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 5 6a2 2 0 0 1 2-2z');
 const sur=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let r={},dit={},notes=[],pas=0,souhait='',avant=null,tour=0;
@@ -46,7 +46,7 @@ const bulle=t=>E('p','moi',sur(t)),lui=t=>E('p','lui',t);
 /* Ce que l'on répond après chaque réponse */
 const suite=cle=>{const t=D.projets.filter(p=>p.types.includes(r.type)),n=t.length;
  if(cle==='type')return[lui(`Nous avons des ${{appartement:'appartements',villa:'villas',terrain:'terrains',commerce:'commerces'}[r.type]} dans ${['','un','deux','trois','quatre','cinq','six','sept','huit','neuf'][n]} projet${n>1?'s':''}.`)];
- if(cle==='ville'&&!r.projet){const v=D.projets.filter(p=>/ ou /.test(r.ville)||region(p.ville)===r.ville),k=v.filter(p=>p.types.includes(r.type)).length,deux=/ ou /.test(r.ville),c=E('div','vue2',`<div class="vi${deux?' d':''}">${(deux?['v-dar','v-mar']:[PORT[r.ville]]).map(i=>`<img src="${image(i)}" alt="">`).join('')}</div><dl><div><dd>${v.length}</dd><dt>projets ${deux?'en tout':r.ville==='Marrakech'?'à Marrakech':'autour de Casablanca'}</dt></div>${r.type?`<div><dd>${k}</dd><dt>avec ${NOM[r.type]}</dt></div>`:''}</dl>`);return[c]}
+ if(cle==='ville'&&!r.projet){const v=D.projets.filter(p=>/ ou /.test(r.ville)||region(p.ville)===r.ville),k=v.filter(p=>p.types.includes(r.type)).length,deux=/ ou /.test(r.ville),c=E('div','vue2',`<div class="vi${deux?' d':''}">${(deux?['ville-dar','ville-mar']:[PORT[r.ville]]).map(i=>`<img src="${image(i)}" alt="">`).join('')}</div><dl><div><dd>${v.length}</dd><dt>projets ${deux?'en tout':r.ville==='Marrakech'?'à Marrakech':'autour de Casablanca'}</dt></div>${r.type?`<div><dd>${k}</dd><dt>avec ${NOM[r.type]}</dt></div>`:''}</dl>`);return[c]}
  if(cle==='budget')return[lui(/^Je ne/.test(r.budget)?'Pas de souci, un conseiller vous donnera les prix.':'C’est noté. Un conseiller vous donnera les prix exacts.')];
  return[]};
 const passe=k=>{fil.replaceChildren(lui(r.projet?`Bonjour. Vous regardez <b>${r.projet}</b>. Deux questions, et un conseiller vous répond.`:'Bonjour. Quatre questions, et je vous montre ce qui est disponible pour vous.'));
