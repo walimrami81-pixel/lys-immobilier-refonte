@@ -536,3 +536,4 @@ main:has(>.serv) .fq{background:none}.biens{border-radius:0}.evp,.ctc{background
 @media(max-width:900px){.preu{grid-template-columns:1fr}.preu .ph{min-height:0;aspect-ratio:1.35}.preu .tx{padding:30px 22px 34px}.preu h2{font-size:29px}.preu p{font-size:17px;margin:16px 0 24px}.apres dl{grid-template-columns:1fr}}
 @media(min-width:901px){.ph1{max-width:1020px;font-size:27px}.tt p{max-width:860px}.gfin p{max-width:720px}}
 .intro .chif{opacity:1;transform:none}.intro{height:155vh}@media(max-width:900px){.intro{height:145vh}}
+html .intro .chif{opacity:1!important;transform:none!important}html.anim .intro,html .anim .intro,.intro.intro{height:155vh}

@@ -63,7 +63,7 @@ const carte=()=>{const[cle,titre,choix,ex]=Q[pas],d0=0,b=boite(`<div class="qt">
  b.querySelector('.ecr').onsubmit=e=>{e.preventDefault();e.stopPropagation();ecrit(e.target.q)};return b};
 
 const resultats=()=>{const{ok,l}=convient(),out=[];if(!r.projet){const t=['','Un projet disponible pour vous','Deux projets disponibles pour vous','Trois projets disponibles pour vous'][l.length];
- out.push(E('section','res',`<h2 tabindex="-1">${ok?t:'Le plus proche de votre demande'}</h2><p class="sst">${ok?pourquoi():'Nous n’avons pas ce bien dans cette ville aujourd’hui.'}</p><div class="pjs n${l.length}">${l.map(p=>`<article><div class="im"><img src="${image(p.img)}" alt=""></div><div class="bx"><h3>${p.nom}</h3><p>${p.phrase}</p><dl><div><dt>Ville</dt><dd>${p.ville}</dd></div><div><dt>Surface</dt><dd>${p.cle}</dd></div><div><dt>Prix</dt><dd>${p.prix||'Sur demande'}</dd></div></dl><a href="${lien('nos-projets/'+p.slug+'/')}">Voir le projet${FL}</a></div></article>`).join('')}</div>`))}
+ out.push(E('section','res',`<h2 tabindex="-1">${ok?t:'Le plus proche de votre demande'}</h2><p class="sst">${ok?pourquoi():'Nous n’avons pas ce bien dans cette ville aujourd’hui.'}</p><div class="pjs n${l.length}">${l.map(p=>`<article><div class="im"><img src="${image(p.img)}" alt=""></div><div class="bx"><h3>${p.nom}</h3><p>${p.phrase}</p><dl><div><dt>Ville</dt><dd>${p.ville}</dd></div><div><dt>Surface</dt><dd>${p.cle}</dd></div><div><dt>Prix</dt><dd>${p.prix||'Sur demande'}</dd></div></dl></div></article>`).join('')}</div>`))}
  const b=boite(`<div class="qt"><h2 tabindex="-1">${r.projet?'Où vous répondre ?':'Où vous envoyer les prix et les plans ?'}</h2><button type="button" class="pv" aria-label="Question précédente">${AV}</button></div><form class="coo" novalidate><label>Votre nom<input name="nom" autocomplete="name" maxlength="80" required></label><label>Votre téléphone<input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required></label><p class="err" role="alert"></p><div class="ac2"><button class="btn">Envoyer sur WhatsApp${FL}</button>${D.crm?'<button class="btn bl" value="rappel">Être rappelé</button>':''}</div></form>`,'ct');
  b.querySelector('.pv').onclick=()=>{pas=Q.length-1;pose(0)};
  const f=b.querySelector('form'),err=b.querySelector('.err');f.elements.nom.value=r.nom||'';f.elements.tel.value=r.tel||'';f.oninput=e=>{e.target.removeAttribute('aria-invalid');err.textContent=''};
@@ -91,11 +91,12 @@ const clore=()=>{if(!M.open||M.classList.contains('sort'))return;const fin=()=>{
 M.querySelector('.rezo').onclick=()=>{const p=D.projets.find(p=>p.nom===r.projet);zero(p);pose(0)};M.querySelector('.fx2').onclick=clore;lance.onclick=()=>ouvre();
 M.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey||!/^[1-9]$/.test(e.key))return;fil.querySelectorAll('.qc ol button')[e.key-1]?.click()});
 /* Les photos des réponses arrivent avant le clic */
-let pret=0;const prepare=()=>{if(pret++)return;Object.values(PORT).forEach(i=>new Image().src=image(i))};addEventListener('pointerover',e=>{if(e.target.closest?.('[data-assistant],.lance,a[href$="trouver-mon-projet/"]'))prepare()},{passive:true});
+const demande=u=>{const s=u&&new URL(u,location.href).searchParams.get('projet');return s&&D.projets.find(p=>p.slug===s)};
+let pret=0;const prepare=()=>{if(pret++)return;Object.values(PORT).forEach(i=>new Image().src=image(i))};addEventListener('pointerover',e=>{if(e.target.closest?.('[data-assistant],.lance,a[href*="trouver-mon-projet/"]'))prepare()},{passive:true});
 M.addEventListener('cancel',e=>{e.preventDefault();clore()});M.addEventListener('click',e=>{if(e.target===M)clore();else if(e.target.closest('.pjs a'))document.documentElement.classList.remove('fige'),M.close()});
-document.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;const b=e.target.closest('[data-assistant],a[href$="trouver-mon-projet/"]');if(!b)return;e.preventDefault();e.stopPropagation();ouvre(D.projets.find(p=>p.nom===b.dataset.projet),b.dataset.souhait)},true);
+document.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;const b=e.target.closest('[data-assistant],a[href*="trouver-mon-projet/"]');if(!b)return;e.preventDefault();e.stopPropagation();ouvre(D.projets.find(p=>p.nom===b.dataset.projet)||demande(b.href),b.dataset.souhait)},true);
 /* Adresse directe /trouver-mon-projet/ : la fenêtre s'ouvre toute seule */
-const direct=()=>{if([...document.querySelectorAll('[data-chat]')].some(e=>!e.closest('[hidden]')))ouvre()};
+const direct=()=>{if([...document.querySelectorAll('[data-chat]')].some(e=>!e.closest('[hidden]')))ouvre(demande(location.href))};
 addEventListener('hashchange',()=>setTimeout(direct,40));setTimeout(direct,0);
 
 }

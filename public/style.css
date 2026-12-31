@@ -537,3 +537,4 @@ main:has(>.serv) .fq{background:none}.biens{border-radius:0}.evp,.ctc{background
 @media(max-width:900px){.preu{grid-template-columns:1fr}.preu .ph{min-height:0;aspect-ratio:1.35}.preu .tx{padding:calc(30*var(--u)) calc(22*var(--u)) calc(34*var(--u))}.preu h2{font-size:max(14px,29*var(--u))}.preu p{font-size:max(14px,17*var(--u));margin:calc(16*var(--u)) 0 calc(24*var(--u))}.apres dl{grid-template-columns:1fr}}
 @media(min-width:901px){.ph1{max-width:calc(1020*var(--u));font-size:max(14px,27*var(--u))}.tt p{max-width:calc(860*var(--u))}.gfin p{max-width:calc(720*var(--u))}}
 .intro .chif{opacity:1;transform:none}.intro{height:155vh}@media(max-width:900px){.intro{height:145vh}}
+html .intro .chif{opacity:1!important;transform:none!important}html.anim .intro,html .anim .intro,.intro.intro{height:155vh}

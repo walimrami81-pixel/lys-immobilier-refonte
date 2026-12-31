@@ -6,6 +6,8 @@
   "outputDirectory": "public",
   "functions": { "api/demande.js": { "maxDuration": 20 } },
   "redirects": [
+    { "source": "/nos-projets/:slug([a-z0-9-]+)/", "destination": "/trouver-mon-projet/?projet=:slug", "permanent": false },
+    { "source": "/nos-projets/:slug([a-z0-9-]+)", "destination": "/trouver-mon-projet/?projet=:slug", "permanent": false },
     { "source": "/ressources/:reste*", "destination": "/journal/", "permanent": false },
     { "source": "/index.html", "destination": "/", "permanent": false },
     { "source": "/:chemin(.+)/index.html", "destination": "/:chemin/", "permanent": false },
