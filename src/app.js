@@ -140,3 +140,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.l
 
 /* ---- Hero : secours sans animation-timeline ---- */
 if(!CSS.supports('animation-timeline: scroll()')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=document.querySelector('.accueil .ouv')||document.querySelector('.ouv');if(o){const i=o.querySelector('.vue img'),d=o.querySelector('.dit');let c=0,id=0;const f=()=>{const h=o.offsetHeight,v=Math.min(1,scrollY/h);c+=(v-c)*.18;if(Math.abs(v-c)<.0005)c=v;i.style.transform=`translate3d(0,${c*38}%,0) scale(${1+c*.06})`;const k=Math.min(1,c/.46);d.style.opacity=1-k;d.style.transform=`translate3d(0,${-k*24}px,0)`;id=c===v?0:requestAnimationFrame(f)};addEventListener('scroll',()=>{if(!id)id=requestAnimationFrame(f)},{passive:true});f()}}
+
+/* ---- Accueil : la frise avance avec le défilement ---- */
+{const s=document.querySelector('[data-frise]');if(s&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&innerHeight>=520){const cd=s.firstElementChild,pi=cd.firstElementChild,li=cd.lastElementChild,F=[...pi.children],I=F.map(f=>f.querySelector('.im13 img'));let D=0,L=[],W=0,H=0,c=-1,av=0,id=0,w0=0,vus=0;
+s.classList.add('vif');
+const mesure=()=>{W=innerWidth;w0=W;H=cd.offsetHeight;const t=pi.style.transform;pi.style.transform='none';D=pi.offsetWidth-W;L=F.map(f=>[f.offsetLeft,f.offsetWidth]);pi.style.transform=t;s.style.height=H+H*.24+D+'px'};
+const pose=()=>{const x=c*D;pi.style.transform=`translate3d(${-x}px,0,0)`;li.style.setProperty('--k',c);I.forEach((im,i)=>{if(!im)return;const[l,w]=L[i],k=Math.min(1,Math.max(0,(W-(l-x))/(W+w)));im.style.transform=`translate3d(${-k*12.2}%,0,0)`})};
+const pas=t=>{const dt=Math.min(.05,(t-(av||t-16))/1e3);av=t;const r=s.getBoundingClientRect(),v=Math.min(1,Math.max(0,(-r.top-H*.08)/D));if(c<0)c=v;c+=(v-c)*(1-Math.exp(-dt*(W<900?16:9)));if(Math.abs(v-c)*D<.3)c=v;pose();if(vus<F.length&&r.top<innerHeight*.55)F.forEach((f,i)=>{if(!f.classList.contains('vu13')&&L[i][0]-c*D<W*.9){f.classList.add('vu13');vus++}});id=c!==v?requestAnimationFrame(pas):0;if(!id)av=0};
+const go=()=>{if(!id)id=requestAnimationFrame(pas)};
+mesure();c=-1;go();addEventListener('scroll',()=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*1.2&&r.bottom>-innerHeight*.2)go()},{passive:true});
+let rz;addEventListener('resize',()=>{if(innerWidth===w0&&W<900)return;clearTimeout(rz);rz=setTimeout(()=>{mesure();go()},120)});if(document.fonts)document.fonts.ready.then(()=>{mesure();go()});
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();I.forEach(i=>{if(i){i.loading='eager';i.decode&&i.decode().catch(()=>{})}})},{rootMargin:'1400px'}).observe(s);
+s.addEventListener('focusin',e=>{const i=F.findIndex(f=>f.contains(e.target));if(i<1)return;scrollTo({top:scrollY+s.getBoundingClientRect().top+H*.08+Math.min(D,L[i][0]-60)})})}}
