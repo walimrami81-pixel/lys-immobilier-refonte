@@ -43,7 +43,7 @@ ${nav.map(([h,t])=>`<a href="${r}${h}"${chemin.startsWith(h)?' aria-current="pag
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(titre)}</title><meta name="description" content="${e(desc)}"><link rel="canonical" href="${SITE}/${chemin}">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${SITE}/img/${og||'partage.jpg'}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_MA"><meta name="theme-color" content="#f3f5f7">
-<link rel="icon" href="${r}img/favicon.png"><link rel="preload" href="${r}fonts/host.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}style.css">
+<link rel="icon" href="${r}img/favicon.png"><link rel="preload" href="${r}fonts/erode-300.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${r}fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}style.css">
 ${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>`:''}</head>
 <body${chemin?"":" class=\"accueil\""}><a class="saut" href="#contenu">Aller au contenu</a>
 <!--P-->${haut}

@@ -1,7 +1,7 @@
-@font-face{font-family:Host;src:url(fonts/host.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Erode;src:url(fonts/erode-300.woff2) format("woff2");font-weight:300;font-display:swap}@font-face{font-family:Switzer;src:url(fonts/switzer-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Switzer;src:url(fonts/switzer-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--noir:#0a0a0b;--noir2:#1a1a1a;--fond:#f4f5f7;--champ:#eef0f3;--gris:#5f636b;--clair:#c4c8cf;--trait:#dfe2e7;--ciel:#0a0a0b;--bleu:#143a5e;--r:8px;--m:32px;--sec:136px;--c:cubic-bezier(.22,.8,.2,1)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:96px}
-body{font:400 18px/1.45 Host,system-ui,sans-serif;color:var(--noir);background:var(--fond);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:400 18px/1.45 Switzer,system-ui,sans-serif;color:var(--noir);background:var(--fond);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}ul,ol{list-style:none;padding:0}figure{margin:0}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--ciel);outline-offset:3px;border-radius:4px}
 .saut{position:absolute;left:-999px;z-index:99;background:#fff;padding:12px}.saut:focus{left:8px;top:8px}
@@ -86,7 +86,7 @@ section{position:relative}.sec{padding-top:var(--sec);padding-bottom:var(--sec)}
 
 /* Pied */
 .pied{background:var(--noir);color:#fff;overflow:hidden;padding-top:120px}.pied .f1{display:flex;justify-content:space-between;gap:60px;padding-bottom:84px;border-bottom:1px solid #ffffff24}.pied .f1 h2{max-width:660px;margin-bottom:28px}.pied .rdv{min-width:340px}.pied .rdv p{color:var(--clair);font-size:16px}.pied .rdv a.t{display:block;font-size:38px;letter-spacing:-.04em;line-height:1.2;margin:8px 0 14px}.pied .f2{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:32px;padding:56px 0 70px;font-size:17px}.pied .f2 h3{font-size:15px;color:#8d9aa6;margin-bottom:18px;letter-spacing:0}.pied .f2 li{margin-bottom:9px}.pied .f2 a{transition:opacity .3s}.pied .f2 a:hover{opacity:.6}.pied .f2 .d{columns:2}
-.geant{display:block;width:100%;height:auto;overflow:hidden}.geant text{font:380 208px Host;letter-spacing:-.06em;fill:url(#dg)}.bas{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff24;padding:22px 0 26px;font-size:15px;color:var(--clair);flex-wrap:wrap}.bas span+span{display:flex;gap:22px}
+.geant{display:block;width:100%;height:auto;overflow:hidden}.geant text{font:380 208px Switzer;letter-spacing:-.06em;fill:url(#dg)}.bas{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff24;padding:22px 0 26px;font-size:15px;color:var(--clair);flex-wrap:wrap}.bas span+span{display:flex;gap:22px}
 
 /* Pages intérieures */
 .ent{padding:184px 0 60px}.ent .w{display:flex;justify-content:space-between;align-items:end;gap:48px}.ent h1{font-size:clamp(42px,4.9vw,76px);max-width:960px}.ent .g{font-size:20px;line-height:1.4;max-width:400px;text-align:right}.ent.p{padding:136px 0 26px}.ent .cle{font-size:clamp(28px,3vw,46px);letter-spacing:-.045em;white-space:nowrap;line-height:1.1}
@@ -189,7 +189,7 @@ h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1}h2{font-size:clamp(36
 @media(max-width:360px){.anim .gau li button i{display:none}.anim .gau li button{font-size:14px}.anim .gau li.on button{color:var(--bleu)}}
 
 /* Signature du pied de page */
-.pied{overflow:hidden}.geant{overflow:visible;margin-top:24px}.geant text{font:500 208px Host}.bas{border-top:0;padding-top:30px}
+.pied{overflow:hidden}.geant{overflow:visible;margin-top:24px}.geant text{font:500 208px Switzer}.bas{border-top:0;padding-top:30px}
 @media(min-width:901px){.bas{padding-right:130px}}@media(max-width:900px){.bas{padding-bottom:96px}}
 
 /* ===== Tout centré, leurs biens en grand ===== */
@@ -217,7 +217,7 @@ h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1}h2{font-size:clamp(36
 .gm{position:relative;max-width:1352px;margin:76px auto 0;border:1px solid var(--trait);border-width:0 1px;background:#fff}.gm>*{border-bottom:1px solid var(--trait)}.gm:has(+.gfin)>:last-child{border-bottom:0}body:has(.gm){background:#fff}
 .gt{text-align:center;padding:92px 24px 84px}.gt h1,.gt h2{font-size:clamp(38px,4.4vw,64px);font-weight:450}.gt>p{font-size:20px;line-height:1.5;max-width:560px;margin:18px auto 0;color:#33363c}.gt small{display:block;font-size:15px;color:var(--gris);margin-top:18px}.gt em{font-style:normal;color:#70747c}.gt2{padding:84px 24px}
 .g3l{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--trait)}.ce{background:#fff;display:flex;flex-direction:column;transition:background .35s}a.ce:hover{background:#f9fbfc}.ce .in{padding:38px 40px 44px;flex:1}.ce .bs,.une .bs{background:var(--fond);border-top:1px solid var(--trait);min-height:72px;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
-.da{display:flex;align-items:flex-end;gap:14px;margin-bottom:28px}.da span{font-size:15px;line-height:1.35;color:var(--gris);padding-bottom:3px}.hach{width:84px;height:57px;flex:none}.hach text{font:700 58px Host;letter-spacing:-.05em}.ce h2{font-size:21px;letter-spacing:-.03em;line-height:1.25;font-weight:500}.ce .in>p:last-child{font-size:16px;line-height:1.55;color:#44484f;margin-top:14px}
+.da{display:flex;align-items:flex-end;gap:14px;margin-bottom:28px}.da span{font-size:15px;line-height:1.35;color:var(--gris);padding-bottom:3px}.hach{width:84px;height:57px;flex:none}.hach text{font:700 58px Switzer;letter-spacing:-.05em}.ce h2{font-size:21px;letter-spacing:-.03em;line-height:1.25;font-weight:500}.ce .in>p:last-child{font-size:16px;line-height:1.55;color:#44484f;margin-top:14px}
 .pil{border:1px solid #cdd2d9;border-radius:30px;padding:6px 13px;background:#fff;font-size:15px;line-height:1.3;white-space:nowrap}.pil.pl{background:var(--bleu);border-color:var(--bleu)}.ouvt{display:flex;align-items:center;gap:9px;white-space:nowrap}.ouvt:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bleu)}
 .et b{font-size:52px;font-weight:350;letter-spacing:-.05em;color:#70747c;line-height:1}.et h3{font-size:24px;margin:38px 0 20px}.et li{display:flex;align-items:center;gap:14px;padding:6px 0;color:#44484f}.et li svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--bleu);color:var(--noir);flex:none}
 .gq h2{font-size:40px;padding:36px 40px;font-weight:450}.gq .qr>div{border-top:1px solid var(--trait);border-bottom:0;padding:0 40px}.gq .qr button{padding:32px 0}.gq .qr button svg{width:32px;height:32px;padding:7px;border:1px solid var(--trait);border-radius:8px;box-sizing:border-box;flex:none}
@@ -671,3 +671,13 @@ html .blg7{padding-top:132px}html .tb7 h1{font-size:112px}html .tb7{padding-bott
 @media(max-width:1240px){html .tb7{grid-template-columns:1fr}}
 @media(max-width:900px){html .blg7{padding-top:108px}html .tb7 h1{font-size:46px}html .tb7{padding-bottom:18px}html .pay7{padding-top:72px}.gb7,.filtre .gb7{grid-template-columns:1fr}.gb7 .a7,.gb7 .gd,.filtre .gb7 .a7{grid-column:auto}.gd .ph{aspect-ratio:4/3}.gd h3,.filtre .gd h3{font-size:24px}}
 html .proc .gp li:not(.on) button{background:#eef2f6}html .proc .gp li:not(.on) button:hover{background:#e4eaf1}
+
+/* ===== Polices : Erode fin pour les titres et les grands chiffres, Switzer pour le texte (reprises de la version de Djibril) ===== */
+:root{--ti:Erode,Georgia,serif}html body{font-synthesis:none;letter-spacing:-.005em}
+html h1,html h2,html .intro.intro h2,html .intro h2,html h3,html dialog h2,html .aid9 strong,html .bi .da b,html .fq8 .qr button,html .cph a,html .pied .f2 a.t,html .res9 .brs p,html .gr1,html .odo,html .odo i,html .odo b,html .chif dd,html .et b,html .rea dd,html .prin dt,html .act7 .n,html .prs9 .n,html .ph1,html .ht b,html .bt strong,html .gn b,html .gn b sub,html .c2 q,html .qui i,html .pay7 dt,html .geant text,html .pied .nom{font-family:var(--ti)!important;font-weight:300!important;font-variant-numeric:lining-nums}
+html h1,html h2,html .intro.intro h2{letter-spacing:-.03em;line-height:1.06}html h3,html .ph1,html .bt strong,html .fq8 .qr button,html .pay7 dt,html .prin dt{letter-spacing:-.018em}
+/* Petits titres : un cran plus grands en Erode, ou en Switzer quand ils servent d'étiquette */
+html .carte .l1 h3{font-size:31px;line-height:1.12}html .gv .lg h3{font-size:29px;line-height:1.15}html .art h3{font-size:30px;line-height:1.18}html .cote h3{font-size:27px}html .pay7 dt{font-size:27px}html .fq8 .qr button{font-size:29px}html .a7 h3,html .ct9 h3,html .gf7 h3{font-size:31px}html .gd h3{font-size:36px}html .dates b,html .nav.nav>a,html .nav.nav>button{font-weight:400}html .dates li b{font-family:var(--ti);font-weight:300;font-size:33px;letter-spacing:-.018em;font-variant-numeric:lining-nums}html .prin dt{font-size:30px}html .bt strong{font-size:31px}
+html .gv h3 small,html .pied .f2 h3,html .qui i{font-family:Switzer,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0}
+html .pied .f2 a.t,html .cph a{letter-spacing:.005em;word-spacing:.06em}html .gn b{letter-spacing:-.02em}html .pied .f2 a.t{font-size:36px}
+@media(max-width:900px){html .carte .l1 h3{font-size:27px}html .gv .lg h3{font-size:23px}html .art h3,html .a7 h3,html .gf7 h3,html .gd h3,html .filtre .gd h3{font-size:26px}html .ct9 h3{font-size:23px}html .pay7 dt{font-size:24px}html .fq8 .qr button{font-size:23px;line-height:1.2}html .prin dt{font-size:27px}html .bt strong{font-size:27px}html .ph1{font-size:21px}html .dates li b{font-size:30px}html .pied .f2 a.t{font-size:31px}html .haut .nav a:not(.btn),html .haut .nav button{font-family:var(--ti);font-weight:300!important;font-size:34px}}

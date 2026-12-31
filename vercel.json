@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "",
+  "buildCommand": "node polices.mjs",
   "outputDirectory": "public",
   "functions": { "api/demande.js": { "maxDuration": 20 } },
   "redirects": [
