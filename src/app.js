@@ -5,7 +5,7 @@ const racine=e=>e.closest('.page')||document;
 
 /* ---- Animations ---- */
 const mots=el=>{if(el.dataset.fait)return;el.dataset.fait=1;let i=0;const f=n=>{for(const c of[...n.childNodes])if(c.nodeType===3){const fr=document.createDocumentFragment();for(const t of c.data.split(/([ \n]+)/)){if(!t.trim()){fr.append(t?' ':'');continue}const s=document.createElement('span');s.className='mot';s.style.setProperty('--i',i++);s.textContent=t;fr.append(s)}c.replaceWith(fr)}else if(c.nodeType===1&&c.tagName!=='BR')f(c)};f(el)};
-const odo=el=>{const t=el.textContent.trim();el.setAttribute('role','text');el.setAttribute('aria-label',t);el.innerHTML='<span class="odo" aria-hidden="true">'+[...t].map((c,i)=>/\d/.test(c)?`<i style="--i:${i}" data-c="${10+ +c}">${Array.from({length:20},(_,k)=>`<b>${k%10}</b>`).join('')}</i>`:`<i>${c===' '||c===' '?'&nbsp;':c}</i>`).join('')+'</span>'};
+const odo=el=>{const t=el.textContent.trim();el.setAttribute('role','text');el.setAttribute('aria-label',t);el.innerHTML='<span class="odo" aria-hidden="true">'+[...t].map((c,i)=>/\d/.test(c)?`<i style="--i:${i}" data-c="${10+ +c}">${Array.from({length:20},(_,k)=>`<b${k===10+ +c?' class="vr"':''}>${k%10}</b>`).join('')}</i>`:`<i>${c===' '||c===' '?'&nbsp;':c}</i>`).join('')+'</span>'};
 if(!calme){R.classList.add('anim');
  $$('h1,h2:not(.libre),.gr1').forEach(mots);$$('[data-odo]').forEach(odo);
  $$('.g3,.g2,.etapes ol,.preuves,.dates,.quatre,.fiches,.trio,.etal,.tuiles,.plans').forEach(g=>[...g.children].forEach((c,i)=>{c.dataset.m='';c.style.setProperty('--d',i%4)}));
