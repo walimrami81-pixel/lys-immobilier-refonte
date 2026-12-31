@@ -671,3 +671,4 @@ html .blg7{padding-top:calc(132*var(--u))}html .tb7 h1{font-size:max(14px,112*va
 .gb7{grid-template-columns:repeat(6,1fr)}.gb7 .a7{grid-column:span 2}.gb7 .gd{grid-column:span 3}.gd .ph{aspect-ratio:16/9}.gd h3{font-size:max(14px,32*var(--u))}.filtre .gb7 .a7{grid-column:span 2}.filtre .gd .ph{aspect-ratio:4/3}.filtre .gd h3{font-size:max(14px,27*var(--u))}
 @media(max-width:1240px){html .tb7{grid-template-columns:1fr}}
 @media(max-width:900px){html .blg7{padding-top:calc(108*var(--u))}html .tb7 h1{font-size:max(14px,46*var(--u))}html .tb7{padding-bottom:calc(18*var(--u))}html .pay7{padding-top:calc(72*var(--u))}.gb7,.filtre .gb7{grid-template-columns:1fr}.gb7 .a7,.gb7 .gd,.filtre .gb7 .a7{grid-column:auto}.gd .ph{aspect-ratio:4/3}.gd h3,.filtre .gd h3{font-size:max(14px,24*var(--u))}}
+html .proc .gp li:not(.on) button{background:#eef2f6}html .proc .gp li:not(.on) button:hover{background:#e4eaf1}
