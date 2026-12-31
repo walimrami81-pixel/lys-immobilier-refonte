@@ -586,3 +586,8 @@ html .tu{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html .tu span{gr
 html .cc{gap:4px}html .cc label{min-height:48px}html .cc label>span{gap:14px}html .cc label>span:before{background-color:#fff;box-shadow:inset 0 0 0 1.5px #0a0a0b47;border-radius:6px}html .cc label:hover>span:before{box-shadow:inset 0 0 0 1.5px #143a5e}html .cc input:checked+span:before{background-color:var(--nuit);box-shadow:none}
 html .pp{gap:10px}html .pp span{min-height:46px;padding:0 16px;border-radius:9px;font-size:17px}html .tu input:checked+span,html .pp input:checked+span{background:var(--nuit)}
 @media(max-width:1080px){html .lsp form.filt{padding:20px 20px 0}}
+
+/* ===== Introduction : défilement normal ===== */
+html.anim .intro.intro,html .anim .intro.intro,html .intro.intro{height:auto}html.anim .intro.intro .fx,html .anim .intro.intro .fx,html .intro.intro .fx{position:static;min-height:0;padding:112px 0 72px;display:block}html .intro.intro h2{font-size:clamp(38px,calc(84*var(--u,1px)),104px)}html .intro.intro .chif{margin-top:56px}
+@media(max-width:900px){html.anim .intro.intro .fx,html .anim .intro.intro .fx,html .intro.intro .fx{padding:64px 0 40px}html .intro.intro h2{font-size:38px}html .intro.intro .chif{margin-top:34px}}
+@media(min-width:901px){html .biens{padding-top:84px}}

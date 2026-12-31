@@ -587,3 +587,8 @@ html .tu{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(12*var(--u))}htm
 html .cc{gap:4px}html .cc label{min-height:calc(48*var(--u))}html .cc label>span{gap:calc(14*var(--u))}html .cc label>span:before{background-color:#fff;box-shadow:inset 0 0 0 1.5px #0a0a0b47;border-radius:calc(6*var(--u))}html .cc label:hover>span:before{box-shadow:inset 0 0 0 1.5px #143a5e}html .cc input:checked+span:before{background-color:var(--nuit);box-shadow:none}
 html .pp{gap:calc(10*var(--u))}html .pp span{min-height:calc(46*var(--u));padding:0 calc(16*var(--u));border-radius:calc(9*var(--u));font-size:max(14px,17*var(--u))}html .tu input:checked+span,html .pp input:checked+span{background:var(--nuit)}
 @media(max-width:1080px){html .lsp form.filt{padding:calc(20*var(--u)) calc(20*var(--u)) 0}}
+
+/* ===== Introduction : défilement normal ===== */
+html.anim .intro.intro,html .anim .intro.intro,html .intro.intro{height:auto}html.anim .intro.intro .fx,html .anim .intro.intro .fx,html .intro.intro .fx{position:static;min-height:0;padding:calc(112*var(--u)) 0 calc(72*var(--u));display:block}html .intro.intro h2{font-size:clamp(max(14px,38*var(--u)),calc(84*var(--u,1px)),max(14px,104*var(--u)))}html .intro.intro .chif{margin-top:calc(56*var(--u))}
+@media(max-width:900px){html.anim .intro.intro .fx,html .anim .intro.intro .fx,html .intro.intro .fx{padding:calc(64*var(--u)) 0 calc(40*var(--u))}html .intro.intro h2{font-size:max(14px,38*var(--u))}html .intro.intro .chif{margin-top:calc(34*var(--u))}}
+@media(min-width:901px){html .biens{padding-top:calc(84*var(--u))}}

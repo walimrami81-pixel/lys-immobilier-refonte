@@ -119,7 +119,7 @@ $$('[data-proc]').forEach(g=>{const L=$$('li',g),V=$$('.pv div',g);const va=k=>{
 /* Services : un panneau ouvert à la fois */
 $$('[data-serv]').forEach(g=>{const A=$$('article',g),ou=k=>A.forEach((x,i)=>{x.classList.toggle('on',i===k);x.querySelector('button').setAttribute('aria-expanded',i===k)});A.forEach((x,i)=>{x.querySelector('button').addEventListener('click',()=>ou(i));x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&innerWidth>1180)ou(i)})})});
 /* Introduction : le texte suit le défilement */
-$$('[data-intro]').forEach(s=>{const M=$$('.mw',s);if(calme){M.forEach(m=>m.classList.add('lu'));s.classList.add('fini');return}let at=0;const go=()=>{at=0;const r=s.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;const p=(innerHeight*.45-r.top)/(r.height-innerHeight*.75);M.forEach((m,i)=>m.classList.toggle('lu',i/M.length<p));s.classList.toggle('fini',p>1)};addEventListener('scroll',()=>{if(!at)at=requestAnimationFrame(go)},{passive:true});addEventListener('resize',go);go()});
+$$('[data-intro]').forEach(s=>{const M=$$('.mw',s);if(calme){M.forEach(m=>m.classList.add('lu'));s.classList.add('fini');return}new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();s.classList.add('fini');M.forEach((m,i)=>setTimeout(()=>m.classList.add('lu'),i*28))},{rootMargin:'0px 0px -18% 0px'}).observe(s)});
 }
 
 /* ---- Langues ---- */
