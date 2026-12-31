@@ -6,11 +6,13 @@ const racine=e=>e.closest('.page')||document;
 /* ---- Animations ---- */
 const mots=el=>{if(el.dataset.fait)return;el.dataset.fait=1;let i=0;const f=n=>{for(const c of[...n.childNodes])if(c.nodeType===3){const fr=document.createDocumentFragment();for(const t of c.data.split(/([ \n]+)/)){if(!t.trim()){fr.append(t?' ':'');continue}const s=document.createElement('span');s.className='mot';s.style.setProperty('--i',i++);s.textContent=t;fr.append(s)}c.replaceWith(fr)}else if(c.nodeType===1&&c.tagName!=='BR')f(c)};f(el)};
 const odo=el=>{const t=el.textContent.trim();el.setAttribute('role','text');el.setAttribute('aria-label',t);el.innerHTML='<span class="odo" aria-hidden="true">'+[...t].map((c,i)=>/\d/.test(c)?`<i style="--i:${i}" data-c="${10+ +c}">${Array.from({length:20},(_,k)=>`<b${k===10+ +c?' class="vr"':''}>${k%10}</b>`).join('')}</i>`:`<i>${c===' '||c===' '?'&nbsp;':c}</i>`).join('')+'</span>'};
+/* Arrivée depuis une autre page du site : le haut de page est déjà en place, seul le fondu joue. */
+const venu=!calme&&'CSSViewTransitionRule'in window&&!!window.navigation?.activation?.from?.url&&new URL(navigation.activation.from.url).origin===location.origin&&navigation.activation.navigationType!=='reload';
 if(!calme){R.classList.add('anim');
  $$('h1,h2:not(.libre),.gr1').forEach(mots);$$('[data-odo]').forEach(odo);
  $$('.g3,.g2,.etapes ol,.preuves,.dates,.quatre,.fiches,.trio,.etal,.tuiles,.plans').forEach(g=>[...g.children].forEach((c,i)=>{c.dataset.m='';c.style.setProperty('--d',i%4)}));
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('vu1');if(e.target.matches('[data-odo]'))requestAnimationFrame(()=>$$('i[data-c]',e.target).forEach(i=>i.style.transform=`translateY(${-i.dataset.c*5}%)`));io.unobserve(e.target)}},{rootMargin:'0px 0px -9% 0px',threshold:.08});
- $$('h1,h2,[data-m],[data-v],[data-odo],.geo,.scene,.geant').forEach(e=>{if(!e.classList.contains('gr1'))io.observe(e)});
+ const vis=$$('h1,h2,[data-m],[data-v],[data-odo],.geo,.scene,.geant').filter(e=>!e.classList.contains('gr1')),enHaut=venu?vis.filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.top<innerHeight&&!e.matches('[data-odo],.geo,.scene,.geant')}):[];enHaut.forEach(e=>e.classList.add('net','vu1'));vis.forEach(e=>enHaut.includes(e)||io.observe(e));
  let att=0;const defil=()=>{att=0;const H=innerHeight;
   for(const f of $$('.hero .fd img,.fincta .fd img')){const r=f.closest('section').getBoundingClientRect();if(r.bottom>0&&r.top<H&&r.height)f.style.transform=f.closest('.hero')?`translateY(${Math.max(0,-r.top)*.28}px)`:`translateY(${Math.max(0,r.bottom-H)*.12}px)`}
   for(const g of $$('.gr1')){const r=g.getBoundingClientRect();if(!r.height)continue;const m=$$('.mot',g),p=(H*.86-r.top)/(H*.5);m.forEach((x,i)=>i/m.length<p&&x.classList.add('lu'))}};
@@ -21,7 +23,7 @@ let av=0;const tete=()=>{const y=scrollY;$$('.haut').forEach(h=>{h.classList.tog
 const ferme=h=>{h.classList.remove('ouvert');$$('.mega',h).forEach(m=>m.classList.remove('on'));$$('[aria-expanded]',h).forEach(b=>b.setAttribute('aria-expanded',false));document.body.style.overflow=''};
 const mega=(h,o)=>{h.querySelector('.mega').classList.toggle('on',o);h.querySelector('[data-mega]').setAttribute('aria-expanded',o);if(innerWidth>900)h.classList.toggle('ouvert',o)};
 $$('.haut').forEach(h=>{const b=h.querySelector('[data-mega]');if(matchMedia('(hover:hover)').matches){b.addEventListener('pointerenter',()=>innerWidth>900&&mega(h,true));h.addEventListener('pointerleave',()=>innerWidth>900&&mega(h,false))}});
-addEventListener('keydown',e=>{if(e.key==='Escape')$$('.haut').forEach(ferme)});
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.haut').forEach(ferme)});addEventListener('pageshow',e=>{if(e.persisted)$$('.haut').forEach(ferme)});
 
 /* ---- Filtres projets ---- */
 const lu=(f,n)=>f.elements[n]?.value||'';
@@ -76,7 +78,7 @@ const L=document.getElementById('loupe');
 addEventListener('click',e=>{const t=s=>e.target.closest?.(s);let x;
  if(x=t('.burger')){const h=x.closest('.haut'),o=!h.classList.contains('ouvert');o?(h.classList.add('ouvert'),x.setAttribute('aria-expanded',true),document.body.style.overflow='hidden'):ferme(h)}
  else if(x=t('[data-mega]')){const h=x.closest('.haut'),m=h.querySelector('.mega');if(e.detail===0||innerWidth<=900||!matchMedia('(hover:hover)').matches)mega(h,!m.classList.contains('on'))}
- else if(t('.haut a'))ferme(t('.haut'));
+ else if(x=t('.haut a')){const h=x.closest('.haut'),a=x;setTimeout(()=>{if(e.defaultPrevented||a.target||a.origin!==location.origin||a.pathname===location.pathname)ferme(h)})}
  if(x=t('.acc button,.qr button')){const a=x.closest('article,.qr>div'),o=!a.classList.contains('on');if(o||x.closest('.qr')){$$('.on',a.parentNode).forEach(y=>{y.classList.remove('on');y.querySelector('button').setAttribute('aria-expanded',false)});a.classList.toggle('on',o);x.setAttribute('aria-expanded',o)}}
  if(x=t('[data-zoom]')){const i=x.querySelector('img').cloneNode();i.removeAttribute('loading');i.removeAttribute('style');L.querySelector('div').replaceChildren(i);L.querySelector('p').textContent=x.dataset.zoom;L.showModal()}
  if(e.target===L||t('[data-ferme]'))L.close();
@@ -155,3 +157,11 @@ s.addEventListener('focusin',e=>{const i=F.findIndex(f=>f.contains(e.target));if
 
 {const s=document.querySelector('[data-pp14]');if(s&&!matchMedia('(prefers-reduced-motion:reduce)').matches){s.classList.add('an14');const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v14');o.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});s.querySelectorAll('.pp14 .w,li,ol').forEach(e=>o.observe(e));const im=s.querySelector('.im14');new IntersectionObserver((e,q)=>{if(e.some(x=>x.isIntersecting)){im.classList.add('v14');q.disconnect()}},{threshold:.08}).observe(s.querySelector('.w'))}}
 {const s=document.querySelector('[data-en19]');if(s&&!matchMedia('(prefers-reduced-motion:reduce)').matches){s.classList.add('an19');const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v19');o.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});s.querySelectorAll('li').forEach(l=>o.observe(l))}}
+
+/* ---- Passage de page : la page et sa photo d'ouverture sont prêtes avant le clic ---- */
+{const PH='__PHOTOS__',vu=new Set,eco=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''),base=new URL(document.querySelector('link[rel=stylesheet]')?.href||'./',location.href);
+const u=x=>new URL('img/'+x+'.webp',base).href,charge=n=>{if(vu.has(n))return;vu.add(n);const i=new Image,s=n.replace('*','');i.fetchPriority='low';if(n.endsWith('*')){i.sizes='(max-width:600px) 1px, 2200px';i.srcset=`${u(s+'-t')} 900w, ${u(s)} 2200w`}else i.src=u(s)};
+const photo=(c,k=1)=>{const l=typeof PH==='object'&&PH[c];if(l)l.slice(0,k).forEach(charge)};
+const pret=a=>{if(!a||a.target||a.origin!==location.origin||a.pathname===location.pathname||!/\/$/.test(a.pathname))return;if(!vu.has(a.pathname)){vu.add(a.pathname);document.head.append(Object.assign(document.createElement('link'),{rel:'prefetch',href:a.pathname+a.search,as:'document'}))}photo(a.pathname,innerWidth>900?4:2)};
+if(location.protocol!=='file:'){for(const t of['pointerover','pointerdown','focusin'])addEventListener(t,e=>pret(e.target.closest?.('a[href]')),{passive:true});
+if(!eco){const tous=()=>document.querySelectorAll('.haut .nav a[href],.haut .logo').forEach(a=>a.origin===location.origin&&photo(a.pathname));addEventListener('click',e=>{if(e.target.closest?.('.burger'))tous()});addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>{photo('/nos-projets/');photo('/')}),1200))}}}
