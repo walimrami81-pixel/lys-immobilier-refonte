@@ -789,3 +789,4 @@ html .pp14 h3{font-size:42px;line-height:1.1;letter-spacing:-.03em;margin:0;colo
 @media(max-width:380px){html .rb8 .hd7 h2{font-size:32px;white-space:nowrap}.gp16 .tx{padding:18px 16px 16px}.gp16 dl div{gap:10px;font-size:15px}}
 /* ---- Nos projets : type et prix alignés d'une fiche à l'autre ---- */
 html .res9 .carte dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:12px}html .res9 .carte dl div{display:block}html .res9 .carte dl div:last-child{text-align:right}html .res9 .carte dt{font-size:15px;line-height:1.3}html .res9 .carte dd{margin-top:3px;line-height:1.3}html .res9 .carte .ch{margin-top:auto;padding-top:18px;flex-wrap:nowrap}
+@media(max-width:389px){html .res9 .carte .ch{flex-wrap:wrap}}
