@@ -6,6 +6,7 @@
   "outputDirectory": "public",
   "functions": { "api/demande.js": { "maxDuration": 20 } },
   "redirects": [
+    { "source": "/ressources/:reste*", "destination": "/journal/", "permanent": false },
     { "source": "/index.html", "destination": "/", "permanent": false },
     { "source": "/:chemin(.+)/index.html", "destination": "/:chemin/", "permanent": false },
     { "source": "/:chemin((?!api/|_vercel/|\\.well-known/)(?:[^/]+/)*[^/.]+)", "destination": "/:chemin/", "permanent": false }
