@@ -165,3 +165,6 @@ const photo=(c,k=1)=>{const l=typeof PH==='object'&&PH[c];if(l)l.slice(0,k).forE
 const pret=a=>{if(!a||a.target||a.origin!==location.origin||a.pathname===location.pathname||!/\/$/.test(a.pathname))return;if(!vu.has(a.pathname)){vu.add(a.pathname);document.head.append(Object.assign(document.createElement('link'),{rel:'prefetch',href:a.pathname+a.search,as:'document'}))}photo(a.pathname,innerWidth>900?4:2)};
 if(location.protocol!=='file:'){for(const t of['pointerover','pointerdown','focusin'])addEventListener(t,e=>pret(e.target.closest?.('a[href]')),{passive:true});
 if(!eco){const tous=()=>document.querySelectorAll('.haut .nav a[href],.haut .logo').forEach(a=>a.origin===location.origin&&photo(a.pathname));addEventListener('click',e=>{if(e.target.closest?.('.burger'))tous()});addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>{photo('/nos-projets/');photo('/')}),1200))}}}
+
+/* ---- Mesure d'audience Vercel : uniquement sur le site en ligne ---- */
+if(/(^|\.)(vercel\.app|lysimmobilier\.com)$/.test(location.hostname)){const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.append(s)}
