@@ -463,7 +463,7 @@ html:not(.tri) .haut{view-transition-name:haut}::view-transition-old(haut),::vie
 .btn.ok,.demande .btn[value=wa],.ecrit button:not(:disabled),.lettre .btn,.pil.pl,.et li svg,.ct .btn,.cf .btn,.haut .nav .btn,a.pro,.pro{color:#fff}
 .btn.ok:hover,.ct .btn:hover,.cf .btn:hover,a.pro:hover{background:#0c2438}
 .ouv .btn.ok,.haut.photo:not(.plein):not(.ouvert) .btn{background:#fff;color:#0a0a0b}.ouv .btn.ok:hover,.haut.photo:not(.plein):not(.ouvert) .btn:hover{background:#e6ebf1}
-.gv a:hover .lg>span,.gp .on,.gp .on *{color:#fff}.gp .on svg.p{color:#fff}
+.gp .on,.gp .on *{color:#fff}.gp .on svg.p{color:#fff}
 svg.i.p{color:#143a5e}.gs svg.p,.dispo svg.p{color:inherit}
 .nua .co{fill:#143a5e}
 .serv .tt h2,.proc .tt h2{color:#fff}
@@ -813,10 +813,10 @@ html .res9 .carte dl{display:grid;grid-template-columns:auto auto;justify-conten
 
 /* ---- Flèches : un seul trait fin, sans cadre ---- */
 html .fle{width:36px;height:24px;fill:none;stroke:currentColor;stroke-width:1.300;stroke-linecap:butt;stroke-linejoin:miter;overflow:visible;flex:none;transition:transform .7s cubic-bezier(.16,1,.3,1)}
-html .gv .lg{align-items:flex-start;padding-top:18px}html .gv .lg>span{width:auto;height:auto;border-radius:0;background:none;display:block;padding:3px 0 0;transition:none}html .gv .lg .fle{display:block;width:36px;height:24px}
+html .gv .lg{align-items:flex-start;justify-content:flex-start;gap:16px;padding-top:18px}html .gv .der{white-space:nowrap}html .gv .lg .fle{display:inline-block;width:36px;height:24px;margin-left:16px;vertical-align:-.16em;color:#0a0a0b}
 html .fl8{width:52px;height:52px;border-radius:0;background:none;color:#0a0a0b;transition:none}html .fl8 .fle{width:36px;height:24px}html .psv .vo18 .fle{width:36px;height:24px;stroke-width:1.300}html .fl8[data-av="-1"]{margin-left:22px}html .fl8[data-av="1"]{margin-right:-8px}html .fl8[data-av="-1"] .fle{transform:scaleX(-1)}
-html .gv a:hover .lg>span{background:none}html .fl8:not(:disabled):hover{background:none;color:#0a0a0b}html .gv a:hover .fle,html .gp16:hover .vo16 .fle,html .ac18 a:hover .vo18 .fle,html .psv a:hover .vo18 .fle,html .fl8[data-av="1"]:hover .fle{transform:translateX(7px)}html .fl8[data-av="-1"]:hover .fle{transform:translateX(-7px) scaleX(-1)}
-@media(max-width:900px){html .vo16 .fle,html .vo18 .fle,html .psv .vo18 .fle{width:30px;height:20px}html .gv .lg>span{display:none}html .gv .lg{padding-top:12px}}
+html .fl8:not(:disabled):hover{background:none;color:#0a0a0b}html .gv a:hover .fle,html .gp16:hover .vo16 .fle,html .ac18 a:hover .vo18 .fle,html .psv a:hover .vo18 .fle,html .fl8[data-av="1"]:hover .fle{transform:translateX(7px)}html .fl8[data-av="-1"]:hover .fle{transform:translateX(-7px) scaleX(-1)}
+@media(max-width:900px){html .vo16 .fle,html .vo18 .fle,html .psv .vo18 .fle{width:30px;height:20px}html .gv .lg .fle{display:none}html .gv .lg{padding-top:12px}}
 
 /* Assistant : liens dans les réponses */
 .lui a[href^=tel]{white-space:nowrap}
