@@ -139,6 +139,14 @@
    ],
    [
     "h2",
+    "Mesure d’audience"
+   ],
+   [
+    "p",
+    "Nous comptons les visites du site avec l’outil de Vercel (pages vues, pays, type d’appareil, site de provenance), afin d’améliorer le site."
+   ],
+   [
+    "h2",
     "Protection des informations"
    ],
    [
