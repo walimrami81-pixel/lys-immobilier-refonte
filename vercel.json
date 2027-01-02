@@ -30,7 +30,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
     },
     {
-      "source": "/(style.css|app.js|assistant.js)",
+      "source": "/(style.css|style-ma.css|app.js|assistant.js|en/langue.js|nl/langue.js|ma/langue.js)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {

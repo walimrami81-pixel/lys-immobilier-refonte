@@ -1,0 +1,7 @@
+/* Darija : lecture de droite à gauche. Les lettres arabes se tiennent : pas d'espacement resserré */
+html *{letter-spacing:0!important}
+html [data-la],html [data-la] *{letter-spacing:-.025em!important}
+html .pied .nom,html .pied .nom *{letter-spacing:-.045em!important}
+/* Chiffres qui roulent et champs de téléphone : toujours de gauche à droite */
+html .odo{direction:ltr}
+html input[type=tel],html input[type=email]{direction:ltr;text-align:right}

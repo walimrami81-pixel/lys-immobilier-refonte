@@ -869,3 +869,7 @@ html .fl8:not(:disabled):hover{background:none;color:#0a0a0b}html .gv a:hover .f
 @media(min-width:861px){.ver:not(:has(.res)) .vue2.vue2{background:none}}
 @media(prefers-reduced-motion:reduce){.qz,.qz *{transition:none!important;animation:none!important}}
 .qz:has(.qa input:focus) .sel{opacity:0}.qz:has(.qa input:focus) li .vu:not(.on) .ti{background:#eef2f6;color:var(--nuit)}.qz:has(.qa input:focus) li .vu>svg{opacity:0}
+
+.lgs a[aria-current]{background:#eef2f6;color:var(--nuit)}
+html[lang=en] q,html[lang=nl] q{quotes:"“" "”"}
+html .ct .btn.bl,html dialog .btn.bl{background:#e4eaf0;color:var(--nuit)}

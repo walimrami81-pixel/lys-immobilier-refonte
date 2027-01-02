@@ -1,5 +1,5 @@
 // node src/build.mjs : écrit les pages dans site/ et un aperçu en un seul fichier (apercu.html)
-import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';import{projets}from'./projets.mjs';import{journal}from'./journal.mjs';
+import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';import{projets}from'./projets.mjs';import{journal}from'./journal.mjs';import{Traducteur}from'./langues/moteur.mjs';
 const R=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),OUT=path.join(R,'site');
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const TEL='05 22 95 12 13',TELH='tel:+212522951213',MAIL='contact@lysimmobilier.com',WA='212666119880',SITE='https://lysimmobilier.com';
@@ -51,7 +51,7 @@ ${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>`:''}</he
 <main id="contenu">${corps(r)}${cta&&p?fincta(r,p):''}</main>
 ${pied}<!--/P-->
 <dialog id="loupe" aria-label="Image agrandie"><button type="button" data-ferme>Fermer</button><div></div><p></p></dialog>
-<script src="${r}app.js"></script><script src="${r}assistant.js" data-r="${r}"></script><i id="fin" hidden></i></body></html>`}}
+<script src="${r}app.js"></script><script src="${r}assistant.js" data-r="${r}" data-i="${r}img/"></script><i id="fin" hidden></i></body></html>`}}
 
 // Nuage de l'assistant
 const google=`<svg class="gg" viewBox="0 0 272 92" role="img" aria-label="Google"><path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/><path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/><path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/><path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/><path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/><path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/></svg>`;
@@ -59,9 +59,9 @@ const nuage=`<svg class="nua" viewBox="0 0 64 64" aria-hidden="true"><rect class
 /* Adresse qui reçoit chaque demande (CRM). Vide : rien n'est enregistré, seul WhatsApp part. */
 const CRM='';
 const DRAP={fr:'<path fill="#fff" d="M0 0h24v18H0z"/><path fill="#1f3f94" d="M0 0h8v18H0z"/><path fill="#e1343f" d="M16 0h8v18h-8z"/>',en:'<path fill="#1f3f94" d="M0 0h24v18H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l24 18M24 0L0 18"/><path stroke="#d8273a" stroke-width="1.600" d="M0 0l24 18M24 0L0 18"/><path fill="#fff" d="M9 0h6v18H9zM0 6h24v6H0z"/><path fill="#d8273a" d="M10.300 0h3.400v18h-3.400zM0 7.300h24v3.400H0z"/>',nl:'<path fill="#fff" d="M0 0h24v18H0z"/><path fill="#b3202f" d="M0 0h24v6H0z"/><path fill="#1f4a9c" d="M0 12h24v6H0z"/>',ma:'<path fill="#c1272d" d="M0 0h24v18H0z"/><path fill="none" stroke="#0a6b3a" stroke-width="1.200" stroke-linejoin="round" d="M12 4.200l3 9.200-7.800-5.700h9.600L9 13.400z"/>'};
-const LANG=[['fr','Français','fr'],['en','English','en'],['nl','Nederlands','nl'],['ma','الدارجة','ary']];
+const LANG=[['fr','Français','fr'],['en','English','en'],['nl','Nederlands','nl'],['ma','الدارجة','ar-MA']];
 const drap=l=>`<svg class="dr" viewBox="0 0 24 18" aria-hidden="true">${DRAP[l]}</svg>`;
-const langues=r=>`<div class="lgs"><button type="button" data-langues aria-expanded="false" aria-label="Langue"><!--LG-->${drap('fr')}<!--/LG-->${ic('bas')}</button><ul>${LANG.map(([k,n,h])=>k==='fr'?`<li><a data-lang="fr" lang="fr" hreflang="fr" href="${r}__CH__">${drap(k)}${n}</a></li>`:`<li><span class="bto"><span lang="${h}">${drap(k)}${n}</span><small>Bientôt</small></span></li>`).join('')}</ul></div>`;
+const langues=r=>`<div class="lgs"><button type="button" data-langues aria-expanded="false" aria-label="Langue"><!--LG-->${drap('fr')}<!--/LG-->${ic('bas')}</button><ul>${LANG.map(([k,n,h])=>k==='fr'?`<li><a data-lang="fr" lang="fr" hreflang="fr" href="${r}__CH__">${drap(k)}${n}</a></li>`:`<li><a data-lang="${k}" lang="${h}" hreflang="${h}" href="${r}${k}/__CH__">${drap(k)}${n}</a></li>`).join('')}</ul></div>`;
 const dispo=`<div class="dispo"><div class="w"><p>${nuage}<span class="lo">Nos équipes commerciales sont disponibles 24h/24, 7j/7</span><span class="co2">Équipe disponible</span><i class="vert"></i></p><a class="tel0" href="${TELH}">${TEL}</a></div></div>`;
 /* ------- Sections partagées ------- */
 const cote=[[34.4,-6.55],[34.02,-6.85],[33.69,-7.39],[33.61,-7.65],[33.52,-7.86],[33.29,-8.34],[33.25,-8.51],[33.13,-8.63],[32.73,-9.05],[32.30,-9.24],[31.9,-9.6],[31.51,-9.77],[30.9,-9.82]];
@@ -212,7 +212,7 @@ const PAS=/^(box-shadow|filter|backdrop-filter|-webkit.*|text-shadow|border(?!-r
 const echelle=c=>c.replace(/([a-z-]+):([^;{}]+)(?=[;}])/g,(m,p,v)=>{if(PAS.test(p)||v==='1680px'||/url\(/.test(v))return m;const f=p==='font-size';
  v=v.replace(/(-?\d*\.?\d+)px/g,(x,n)=>Math.abs(n)<6?x:f?(+n<=14?x:`max(14px,${n}*var(--u))`):`calc(${n}*var(--u))`);if(f)v=v.replace(/(\d*\.?\d+)vw/g,(x,n)=>+n>10?x:`${n}vw*var(--v)`);return p+':'+v}).replace(/font-size:([\d.]+vw\*var\(--v\))/g,'font-size:calc($1)');
 fs.writeFileSync(path.join(OUT,'style.css'),':root{--u:1px;--v:1}@media(min-width:901px){:root{--u:clamp(.84px,100vw/1720,1px);--v:.84}}@media(min-width:1720px){:root{--v:1}}\n'+echelle(fs.readFileSync(path.join(R,'src/style.css'),'utf8')));
-fs.copyFileSync(path.join(R,'src/app.js'),path.join(OUT,'app.js'));
+fs.writeFileSync(path.join(OUT,'app.js'),fs.readFileSync(path.join(R,'src/app.js'),'utf8').replace('__TRADUCTEUR__',()=>Traducteur.toString()));
 fs.rmSync(path.join(OUT,'nos-projets'),{recursive:true,force:true});{const p=pages.find(p=>p.chemin==='nos-projets/');fs.mkdirSync(path.join(OUT,'nos-projets'),{recursive:true});fs.writeFileSync(path.join(OUT,'nos-projets/index.html'),p.html)}
 fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p=>`<url><loc>${SITE}/${p.chemin}</loc></url>`).join('')}</urlset>`);
 fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -235,4 +235,5 @@ fs.writeFileSync(f('app.js'),fs.readFileSync(f('app.js'),'utf8').replace("'__PHO
 {const c=f('style.css');fs.writeFileSync(c,fs.readFileSync(c,'utf8').replace(/([^{};]*:hover[^{}]*)\{([^{}]*)\}/g,(m,s,d)=>{const L=[];let n=0,x='';for(const k of s){if(k==='(')n++;if(k===')')n--;if(k===','&&!n){L.push(x);x=''}else x+=k}L.push(x);const h=L.filter(y=>y.includes(':hover')),a=L.filter(y=>!y.includes(':hover'));return(a.length?`${a.join(',')}{${d}}`:'')+`@media(hover:hover){${h.join(',')}{${d}}}`}))}
 const v=Object.fromEntries(['style.css','app.js','assistant.js'].map(n=>[n,createHash('sha256').update(fs.readFileSync(f(n))).digest('hex').slice(0,10)]));
 for(const p of pages){const h=f(p.chemin+'index.html');fs.writeFileSync(h,fs.readFileSync(h,'utf8').replace(/((?:href|src)="(?:\.\.?\/)+)(style\.css|app\.js|assistant\.js)"/g,(m,a,n)=>`${a}${n}?v=${v[n]}"`))}}
+await(await import('./langues/pages.mjs')).ecrit({OUT,SITE:SITE+'/',LANG,DRAP,pages:pages.map(p=>p.chemin)});
 console.log(pages.length+' pages');
