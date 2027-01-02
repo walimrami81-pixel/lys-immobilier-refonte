@@ -881,3 +881,9 @@ li,small,summary,dd,figcaption,.bas span,.lui a{text-wrap:pretty}
 @media(max-width:1380px){html .res9 .carte{min-width:0}html .res9 .carte .ch{flex-wrap:wrap}}
 @media(min-width:901px) and (max-width:1100px){html .pp14 h3{font-size:max(14px,34*var(--u))}}
 @media(max-width:900px){.voirf{bottom:calc(16*var(--u))}}
+/* Ordinateur : titres coupés au bon endroit, cartes alignées, conversation sans étiquette coupée */
+.ni{display:inline-block}html .ent .g{text-wrap:balance}
+@media(min-width:901px){.va9 li p{min-height:2.9em}.psv .tx>p:not(.da):not(.ou){min-height:2.9em}}
+@media(min-width:901px) and (max-width:1180px){.hi9{grid-template-columns:1.25fr 1fr;row-gap:calc(28*var(--u))}.hi9 .et9{grid-column:1/-1}}
+@media(min-width:701px){.ver .prf{container-type:inline-size}@container(max-width:640px){.prf:has(.li2 button:not(.vide)~button:not(.vide)~button:not(.vide)) .rezo{font-size:0;gap:0;padding-left:calc(6*var(--u))}.prf:has(.li2 button:not(.vide)~button:not(.vide)~button:not(.vide)) .li2 button{padding:0 calc(9*var(--u)) 0 calc(6*var(--u));gap:5px}.prf:has(.li2 button:not(.vide)~button:not(.vide)~button:not(.vide)) .li2 span{font-size:max(14px,15*var(--u))}}}
+@media(min-width:901px){html .ent.p h1{max-width:calc(1180*var(--u))}}

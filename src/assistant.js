@@ -21,7 +21,7 @@ const PASSE={usage:['Pas encore décidé','Je ne sais pas encore'],type:['tous',
 const PROFIL={usage:['Objectif','maison'],type:['Bien','immeuble'],ville:['Ville','li'],budget:['Budget','piece']};
 const PORT={appartement:'r-appartement',villa:'r-villa',terrain:'r-terrain',commerce:'r-commerce',Casablanca:'ville-dar',Marrakech:'ville-mar'};
 /* La photo de gauche suit la réponse */
-const PHO={'Y habiter':'r-habiter',Investir:'r-appartement','Les vacances':'r-vacances','Ouvrir un commerce':'ville-ber',appartement:'oceanid-carte',villa:'r-villa',terrain:'akenza',commerce:'r-commerce',Casablanca:'ville-dar',Marrakech:'ville-mar','Casablanca ou Marrakech':'ville-bou'};
+const PHO={'Y habiter':'r-habiter',Investir:'r-appartement','Les vacances':'r-vacances','Ouvrir un commerce':'ville-ber',appartement:'oceanid',villa:'r-villa',terrain:'akenza',commerce:'r-commerce',Casablanca:'ville-dar',Marrakech:'ville-mar','Casablanca ou Marrakech':'ville-bou'};
 const ENVOI='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M5.800 11.500L12 5.200l6.200 6.300"/></svg></i>',CRAY=tr('M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z'),AV=tr('M14.500 6l-6 6 6 6'),AP=tr('M9.500 6l6 6-6 6'),RE=tr('M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500'),TEL=tr('M7 4h3l1.500 4-2 1.500a11 11 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 5 6a2 2 0 0 1 2-2z');
 /* Une icône par réponse ; le budget est une jauge */
 const jg=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+[0,1,2,3].map(i=>`<path d="M${5+i*4.700} 19v-${4+i*3.500}"${i<n?'':' opacity=".25"'}/>`).join('')+'</svg>';
