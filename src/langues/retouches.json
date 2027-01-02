@@ -4,7 +4,13 @@
   "Créer des lieux où l'on vit bien, et vous accompagner à chaque étape de votre achat.": "Creating places to live well, and supporting you at every step.",
   "Un achat simple,": "Buying simply,",
   "Région : {0}, plutôt {1}": "Region: {0}, preferably {1}",
-  "Région : {0}": "Region: {0}"
+  "Région : {0}": "Region: {0}",
+  "Voir la fiche": "View us on",
+  "3 min 17": "3 min 17 s",
+  "2 min 59": "2 min 59 s",
+  "Reportage Hespress, 3 min 17, en arabe": "Hespress report in Arabic, 3 min 17 s",
+  "Avis": "On",
+  "Conseillers disponibles 24h/24": "Advisers available 24/7"
  },
  "nl": {
   "Un achat simple,": "Simpel kopen,",
@@ -12,9 +18,24 @@
   "Créer des lieux où l'on vit bien, et vous accompagner à chaque étape de votre achat.": "Plekken om goed te wonen, met begeleiding bij elke stap.",
   "Appartement, commerce": "Appartement, zakelijk",
   "Terrain, commerce": "Bouwkavel, zakelijk",
-  "Conseillers disponibles 24h/24": "Adviseurs 24/7 bereikbaar"
+  "Conseillers disponibles 24h/24": "Adviseurs 24/7 bereikbaar",
+  "Voir la fiche": "Bekijk ons op",
+  "3 min 17": "3 min 17 sec",
+  "2 min 59": "2 min 59 sec",
+  "Reportage Hespress, 3 min 17, en arabe": "Hespress in het Arabisch, 3 min 17 sec",
+  "Les travaux": "Werkzaamheden",
+  "À demander": "Opvragen",
+  "À visiter": "Bezoeken",
+  "Avis": "Op",
+  "Écrire autre chose": "Iets anders"
  },
  "ma": {
-  "du début à la fin": "من الأول للآخر"
+  "du début à la fin": "من الأول للآخر",
+  "Voir la fiche": "شوفنا على",
+  "2 min 59": "دقيقتين و59 ثانية",
+  "2 min": "دقيقتين",
+  "1 min de lecture": "دقيقة وحدة ديال القراءة",
+  "Conformément à la législation applicable, vous pouvez demander l'accès à vos données personnelles et leur rectification. Pour exercer vos droits, veuillez nous contacter à : contact@lysimmobilier.com .": "وفقا للتشريع المطبق، يمكنك طلب الولوج إلى معطياتك الشخصية وتصحيحها. ولممارسة حقوقك، يرجى الاتصال بنا على: contact@lysimmobilier.com.",
+  "Avis": "على"
  }
 }

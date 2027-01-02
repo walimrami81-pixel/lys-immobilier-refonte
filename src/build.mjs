@@ -237,3 +237,5 @@ const v=Object.fromEntries(['style.css','app.js','assistant.js'].map(n=>[n,creat
 for(const p of pages){const h=f(p.chemin+'index.html');fs.writeFileSync(h,fs.readFileSync(h,'utf8').replace(/((?:href|src)="(?:\.\.?\/)+)(style\.css|app\.js|assistant\.js)"/g,(m,a,n)=>`${a}${n}?v=${v[n]}"`))}}
 await(await import('./langues/pages.mjs')).ecrit({OUT,SITE:SITE+'/',LANG,DRAP,pages:pages.map(p=>p.chemin)});
 console.log(pages.length+' pages');
+/* Année du bas de page : celle de la fabrication */
+{const an='© '+new Date().getFullYear();(function va(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const q=path.join(d,e.name);if(e.isDirectory())va(q);else if(e.name.endsWith('.html')){const h=fs.readFileSync(q,'utf8');if(h.includes('© 2026'))fs.writeFileSync(q,h.replaceAll('© 2026',an))}}})(OUT)}

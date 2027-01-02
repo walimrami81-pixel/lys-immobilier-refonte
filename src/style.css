@@ -873,3 +873,10 @@ html .fl8:not(:disabled):hover{background:none;color:#0a0a0b}html .gv a:hover .f
 .lgs a[aria-current]{background:#eef2f6;color:var(--nuit)}
 html[lang=en] q,html[lang=nl] q{quotes:"“" "”"}
 html .ct .btn.bl,html dialog .btn.bl{background:#e4eaf0;color:var(--nuit)}
+/* Petits écrans : cibles du bas de page, cartes qui tiennent dans la largeur, pas de mot seul en fin de texte */
+html .dit p,html .tb7 p,html .gt p,html .gt small,html .he9 p{text-wrap:balance}
+li,small,summary,dd,figcaption,.bas span,.lui a{text-wrap:pretty}
+@media(max-width:900px){.pied .bas span+span{gap:0 22px;flex-wrap:wrap}.pied .bas span+span a{display:inline-flex;align-items:center;min-height:44px}html .res9{grid-template-columns:minmax(0,1fr)}html .res9 .carte{min-width:0}html .res9 .carte .ch{flex-wrap:wrap}}
+@media(max-width:1380px){html .res9 .carte{min-width:0}html .res9 .carte .ch{flex-wrap:wrap}}
+@media(min-width:901px) and (max-width:1100px){html .pp14 h3{font-size:34px}}
+@media(max-width:900px){.voirf{bottom:16px}}

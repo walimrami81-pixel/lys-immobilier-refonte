@@ -5,3 +5,6 @@ html .pied .nom,html .pied .nom *{letter-spacing:-.045em!important}
 /* Chiffres qui roulent et champs de téléphone : toujours de gauche à droite */
 html .odo{direction:ltr}
 html input[type=tel],html input[type=email]{direction:ltr;text-align:right}
+/* Note sur 5 : se lit de gauche à droite */
+html .gn b{direction:ltr;unicode-bidi:isolate}
+html h3 bdi{letter-spacing:-.035em!important}
